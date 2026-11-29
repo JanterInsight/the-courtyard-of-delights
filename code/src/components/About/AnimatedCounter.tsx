@@ -20,15 +20,6 @@ export function AnimatedCounter({ target, prefix = '', duration = 2000 }: Animat
 
     hasAnimated.current = true;
 
-    // Respects prefers-reduced-motion: show final value without animation
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      rafRef.current = requestAnimationFrame(() => {
-        setCount(target);
-        rafRef.current = null;
-      });
-      return;
-    }
-
     const increment = target / (duration / 16);
     let current = 0;
 

@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 
 /**
  * Typewriter effect for a given text.
- * Respects prefers-reduced-motion by showing the full text.
  * Text is considered stable: if it changes, the consumer must
  * remount (key) to restart the animation.
  */
@@ -15,12 +14,6 @@ export function useTypewriter(text: string, speed = 80) {
   const startTyping = useCallback(() => {
     if (isTypingRef.current) return;
     isTypingRef.current = true;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDisplayedText(text);
-      isTypingRef.current = false;
-      return;
-    }
 
     timerRef.current = setInterval(() => {
       if (indexRef.current < text.length) {

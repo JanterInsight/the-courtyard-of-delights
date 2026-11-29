@@ -1,16 +1,41 @@
 import './Gallery.css';
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { galleryImages } from '@data/gallery';
 import { Reveal } from '@components/UI';
 import { GalleryItem } from './GalleryItem';
 import { Lightbox } from './Lightbox';
 
-const INITIAL_VISIBLE_COUNT = 8;
+const MOBILE_BREAKPOINT = 640;
+const MOBILE_INITIAL_COUNT = 4;
+const DESKTOP_INITIAL_COUNT = 8;
+
+function useInitialVisibleCount() {
+  const [initialCount, setInitialCount] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth < MOBILE_BREAKPOINT ? MOBILE_INITIAL_COUNT : DESKTOP_INITIAL_COUNT;
+    }
+    return DESKTOP_INITIAL_COUNT;
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const newCount = window.innerWidth < MOBILE_BREAKPOINT ? MOBILE_INITIAL_COUNT : DESKTOP_INITIAL_COUNT;
+      setInitialCount(newCount);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return initialCount;
+}
 
 export function Gallery() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const initialCount = useInitialVisibleCount();
+  const visibleCount = isExpanded ? galleryImages.length : initialCount;
 
   const openLightbox = useCallback((index: number) => {
     setCurrentIndex(index);
@@ -30,16 +55,15 @@ export function Gallery() {
   }, []);
 
   const showMore = () => {
-    setVisibleCount(galleryImages.length);
+    setIsExpanded(true);
   };
 
   const showLess = () => {
-    setVisibleCount(INITIAL_VISIBLE_COUNT);
+    setIsExpanded(false);
   };
 
   const visibleImages = galleryImages.slice(0, visibleCount);
   const hasMore = visibleCount < galleryImages.length;
-  const isExpanded = visibleCount > INITIAL_VISIBLE_COUNT;
 
   return (
     <section id="galeria" className="section gallery" aria-labelledby="gallery-title">

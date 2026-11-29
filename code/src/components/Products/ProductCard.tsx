@@ -55,7 +55,6 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </picture>
       <div className="product-content">
-        <span className="product-flavor" aria-hidden="true" />
         <h3 className="product-title">{product.title}</h3>
         <p className="product-description">{product.description}</p>
       </div>

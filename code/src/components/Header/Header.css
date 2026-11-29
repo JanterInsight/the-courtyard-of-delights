@@ -79,17 +79,18 @@
   border-color: var(--chocolate-brown);
 }
 
-/* Hamburger button */
+/* Hamburger button — padding extends the touch target to 48x48px
+   while the bars keep their original 30x25 box and transforms */
 .hamburger {
   display: none;
   flex-direction: column;
   justify-content: space-around;
-  width: 30px;
-  height: 25px;
+  width: var(--touch-target);
+  height: var(--touch-target);
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0;
+  padding: 11.5px 9px;
   z-index: 1001;
 }
 

@@ -26,18 +26,19 @@ body {
 /* Skip to content link for accessibility */
 .skip-to-content {
   position: absolute;
-  top: -40px;
+  top: 0;
   left: 0;
   background: var(--chocolate-brown);
   color: var(--cream-white);
   padding: 8px 16px;
   z-index: 10000;
   text-decoration: none;
-  transition: top 0.3s;
+  transform: translateY(-100%);
+  transition: transform 0.3s;
 }
 
 .skip-to-content:focus {
-  top: 0;
+  transform: translateY(0);
 }
 
 /* Visually hidden but available to screen readers */
@@ -53,25 +54,21 @@ body {
   border: 0;
 }
 
-/* Consistent keyboard focus indicator */
+/* Consistent keyboard focus indicator — DESIGN.md spec:
+   3px honey-gold, offset 2px. The chocolate outer ring guarantees
+   3:1 contrast against any adjacent background (WCAG 1.4.11). */
 :focus-visible {
   outline: 3px solid var(--honey-gold);
   outline-offset: 2px;
-  background: var(--cream-white);
-  border-radius: var(--border-radius-md);
+  box-shadow: 0 0 0 5px var(--chocolate-brown);
 }
 
-/* Focus ring for interactive elements */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--mint-green);
-  outline-offset: 2px;
+/* Hide the UA ring when the skip link lands focus on <main> programmatically */
+main:focus:not(:focus-visible) {
+  outline: none;
 }
 
-/* Hove states for nav links with subtle color transition */
+/* Hover states for nav links with subtle color transition */
 .nav-link {
   position: relative;
   color: var(--chocolate-brown);
@@ -82,15 +79,17 @@ textarea:focus-visible {
   position: absolute;
   bottom: -4px;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 2px;
   background-color: var(--mint-green);
-  transition: width var(--transition-fast);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
 }
 
 .nav-link:hover::after,
 .nav-link:focus-visible::after {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 /* Typography */
@@ -398,6 +397,27 @@ img {
 
   .gallery .gallery-item:hover,
   .gallery .gallery-item:hover img {
+    transform: none;
+    transition: none;
+  }
+
+  .products .product-card:hover,
+  .products .product-card:hover .product-image {
+    transform: none;
+    transition: none;
+  }
+
+  .contact .contact-card:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .about .stat-card:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .about .about-image:hover img {
     transform: none;
     transition: none;
   }

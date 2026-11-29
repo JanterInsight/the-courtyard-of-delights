@@ -60,6 +60,12 @@
   --max-width: 1200px;
   --header-height: 80px;
 
+  /* Accessibility: minimum touch target (WCAG 2.5.5) */
+  --touch-target: 48px;
+
+  /* Image overlay for gallery hover state */
+  --overlay-chocolate: rgba(111, 78, 55, 0.7);
+
   /* Bold section backgrounds */
   --section-bg-chocolate: #6F4E37;
   --section-bg-honey: #F4A261;

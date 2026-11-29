@@ -136,8 +136,8 @@
   .back-to-top {
     bottom: 20px;
     right: 20px;
-    width: 45px;
-    height: 45px;
+    width: var(--touch-target);
+    height: var(--touch-target);
     font-size: 1.2rem;
   }
 }
@@ -300,9 +300,4 @@
 
     border: 2px solid currentColor;
   }
-}
-.hero-content {
-  max-width: 68ch;
-  padding: var(--spacing-xl) var(--spacing-md);
-  margin: 0 auto;
 }

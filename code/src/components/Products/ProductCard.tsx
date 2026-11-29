@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import type { CSSProperties } from 'react';
 import type { Product } from '@data/products';
 
 interface ProductCardProps {
@@ -30,7 +31,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const accentColor = FLAVOR_ACCENTS[product.title] ?? 'var(--chocolate-brown)';
 
   return (
-    <article className="product-card">
+    <article className="product-card" style={{ '--product-accent': accentColor } as CSSProperties}>
       <div className="skeleton skeleton-image" style={{ display: imageLoaded ? 'none' : 'block' }} />
       <picture>
         <source
@@ -54,14 +55,8 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </picture>
       <div className="product-content">
-        <span
-          className="product-flavor"
-          style={{ backgroundColor: accentColor }}
-          aria-hidden="true"
-        />
-        <h3 className="product-title" style={{ color: accentColor }}>
-          {product.title}
-        </h3>
+        <span className="product-flavor" aria-hidden="true" />
+        <h3 className="product-title">{product.title}</h3>
         <p className="product-description">{product.description}</p>
       </div>
     </article>

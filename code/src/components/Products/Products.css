@@ -18,22 +18,11 @@
   overflow: hidden;
   box-shadow: 0 4px 12px var(--shadow);
   transition: all var(--transition-normal);
-  will-change: transform;
 }
 
 .product-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 8px 24px var(--shadow-strong);
-}
-
-.product-card:focus-visible {
-  outline: 2px solid var(--mint-green);
-  outline-offset: 4px;
-  transform: scale(1.01);
-}
-
-.product-card:focus-visible .product-flavor {
-  background-color: var(--honey-gold);
 }
 
 .product-image {
@@ -55,7 +44,7 @@
 
 .product-title {
   font-size: var(--font-size-lg);
-  color: var(--chocolate-brown);
+  color: var(--product-accent, var(--chocolate-brown));
   margin-bottom: var(--spacing-xs);
 }
 
@@ -71,5 +60,5 @@
   height: 8px;
   border-radius: var(--border-radius-full);
   margin-bottom: var(--spacing-xs);
-  background-color: var(--mint-green);
+  background-color: var(--product-accent, var(--mint-green));
 }

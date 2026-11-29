@@ -13,17 +13,17 @@
 }
 
 .schedule .section-subtitle {
-  color: var(--crema);
+  color: var(--vanilla-cream);
 }
 
 .schedule-card {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: color-mix(in srgb, var(--cream-white) 10%, transparent);
   backdrop-filter: blur(10px);
   padding: var(--spacing-xl);
   border-radius: var(--border-radius-lg);
   max-width: 600px;
   margin: 0 auto;
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid color-mix(in srgb, var(--cream-white) 20%, transparent);
 }
 
 .schedule-icon {
@@ -35,11 +35,11 @@
   font-family: var(--font-heading);
   font-size: var(--font-size-xxl);
   font-weight: 700;
-  color: var(--amarillo-vainilla);
+  color: var(--honey-gold);
   margin: var(--spacing-md) 0;
 }
 
 .schedule-days {
   font-size: var(--font-size-lg);
-  color: var(--crema);
+  color: var(--vanilla-cream);
 }

@@ -15,8 +15,9 @@
 }
 
 .hero-content {
-  max-width: 800px;
-  padding: var(--spacing-xl);
+  max-width: 68ch;
+  padding: var(--spacing-xl) var(--spacing-md);
+  margin: 0 auto;
   z-index: 2;
 }
 
@@ -36,7 +37,7 @@
 
 .hero-description {
   font-size: var(--font-size-md);
-  color: rgba(255, 253, 248, 0.9);
+  color: color-mix(in srgb, var(--cream-white) 90%, transparent);
   margin-bottom: var(--spacing-xl);
   animation: fadeInUp 1s ease 0.4s backwards;
 }
@@ -49,12 +50,13 @@
   animation: fadeInUp 1s ease 0.6s backwards;
 }
 
-/* Typewriter cursor */
+/* Typewriter cursor — cream on the chocolate hero keeps it visible
+   in both themes (chocolate-on-chocolate was ~1.1:1 in light mode) */
 .typewriter-cursor {
   display: inline-block;
   width: 2px;
   height: 1em;
-  background-color: var(--chocolate-brown);
+  background-color: var(--cream-white);
   margin-left: 2px;
   animation: blink 1s infinite;
   vertical-align: text-bottom;

@@ -14,10 +14,6 @@
   margin: 0;
 }
 
-.footer-heart {
-  color: var(--honey-gold);
-}
-
 /* 'vanilla yellow' accent — the footer background inverts in dark mode
    (chocolate-brown becomes #FFD166), so the link flips with it */
 .footer-link {

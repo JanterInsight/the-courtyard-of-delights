@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - WhatsApp contact link now includes a pre-filled message (`wa.me` with encoded text)
 - Stat counter now respects `prefers-reduced-motion`: shows the final value instantly, consistent with all other animations
+- Footer now reads "© 2026 El Patio De Las Delicias. Todos los derechos reservados. Hecho por [portfolio link]" with the portfolio link preserved
+
+### Removed
+- "Helados + Confituras" product card from the products section
+- Three images duplicated from the product cards removed from the gallery (gallery reduced from 25 to 22 images)
 
 ### Fixed
 - `og:image` and `twitter:image` pointed to a non-existent `hero.jpg`; now reference `images/local/local1.jpg`

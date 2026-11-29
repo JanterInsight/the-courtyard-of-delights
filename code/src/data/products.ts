@@ -59,20 +59,4 @@ export const products: Product[] = [
     sizes: '(max-width: 480px) 400px, (max-width: 768px) 576px, (max-width: 1024px) 768px, (max-width: 1440px) 1024px, 1440px',
     alt: 'Croquetas crujientes de El Patio de las Delicias - opciones saladas',
   },
-  {
-    id: 4,
-    title: 'Helados + Confituras',
-    description:
-      'La combinación perfecta: nuestros helados artesanales acompañados de deliciosas confituras caseras. Una experiencia única de sabor.',
-    image: `${base}images/400px/icecream_confiture_1.webp`,
-    srcSet: `
-      ${base}images/400px/icecream_confiture_1.webp 400w,
-      ${base}images/576px/icecream_confiture_1.webp 576w,
-      ${base}images/768px/icecream_confiture_1.webp 768w,
-      ${base}images/1024px/icecream_confiture_1.webp 1024w,
-      ${base}images/1440px/icecream_confiture_1.webp 1440w
-    `.trim(),
-    sizes: '(max-width: 480px) 400px, (max-width: 768px) 576px, (max-width: 1024px) 768px, (max-width: 1440px) 1024px, 1440px',
-    alt: 'Combinación de helados y confituras de El Patio de las Delicias',
-  },
 ];

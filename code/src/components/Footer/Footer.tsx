@@ -5,9 +5,9 @@ export function Footer() {
     <footer className="footer">
       <div className="container">
         <p className="footer-text">
-          © 2026 - El Patio de las Delicias - Helados Artesanales
+          © 2026 El Patio De Las Delicias. Todos los derechos reservados.
           <br />
-          Hecho con <span className="footer-heart" aria-hidden="true">❤️</span> para nuestra comunidad - Página Web creada por{' '}
+          Hecho por{' '}
           <a
             href="https://janterinsight.github.io/professional-portfolio/"
             target="_blank"

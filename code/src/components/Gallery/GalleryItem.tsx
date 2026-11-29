@@ -8,7 +8,7 @@ interface GalleryItemProps {
   onClick: (index: number) => void;
 }
 
-export function GalleryItem({ image, index: _index, onClick }: GalleryItemProps) {
+export function GalleryItem({ image, index, onClick }: GalleryItemProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -24,18 +24,11 @@ export function GalleryItem({ image, index: _index, onClick }: GalleryItemProps)
   };
 
   return (
-    <div
+    <button
       className="gallery-item"
-      onClick={() => onClick(_index)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onClick(_index);
-        }
-      }}
-      tabIndex={0}
-      role="button"
-      aria-label={`Ver imagen ${_index + 1} de la galeria`}
+      type="button"
+      onClick={() => onClick(index)}
+      aria-label={`Ver imagen ${index + 1} de la galeria`}
     >
       <div className="skeleton skeleton-image" style={{ display: imageLoaded ? 'none' : 'block' }} />
       <picture>
@@ -63,6 +56,6 @@ export function GalleryItem({ image, index: _index, onClick }: GalleryItemProps)
       <div className="gallery-overlay">
         <span className="gallery-overlay-icon" aria-hidden="true">🔍</span>
       </div>
-    </div>
+    </button>
   );
 }

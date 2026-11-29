@@ -70,6 +70,9 @@
   --section-bg-chocolate: #6F4E37;
   --section-bg-honey: #F4A261;
 
+  /* Text on dark backgrounds (hero, footer, etc.) - stays light in both themes */
+  --text-on-dark: var(--cream-white);
+
   /* Flavor accents */
   --accent-icecream: #E63946;
   --accent-confiture: #F4A261;
@@ -96,6 +99,9 @@
   /* Bold section backgrounds - dark mode */
   --section-bg-chocolate: #8B4513;
   --section-bg-honey: #B8860B;
+
+  /* Text on dark backgrounds - stays light in dark mode */
+  --text-on-dark: var(--dark-text);
 
   /* Flavor accents - dark mode */
   --accent-icecream: #E63946;

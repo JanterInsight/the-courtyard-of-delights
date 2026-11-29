@@ -23,21 +23,21 @@
 
 .hero-title {
   font-size: var(--font-size-hero);
-  color: var(--cream-white);
+  color: var(--text-on-dark);
   margin-bottom: var(--spacing-md);
   animation: fadeInUp 1s ease;
 }
 
 .hero-subtitle {
   font-size: var(--font-size-xl);
-  color: var(--cream-white);
+  color: var(--text-on-dark);
   margin-bottom: var(--spacing-lg);
   animation: fadeInUp 1s ease 0.2s backwards;
 }
 
 .hero-description {
   font-size: var(--font-size-md);
-  color: color-mix(in srgb, var(--cream-white) 90%, transparent);
+  color: color-mix(in srgb, var(--text-on-dark) 90%, transparent);
   margin-bottom: var(--spacing-xl);
   animation: fadeInUp 1s ease 0.4s backwards;
 }
@@ -50,13 +50,13 @@
   animation: fadeInUp 1s ease 0.6s backwards;
 }
 
-/* Typewriter cursor — cream on the chocolate hero keeps it visible
+/* Typewriter cursor — light on the chocolate hero keeps it visible
    in both themes (chocolate-on-chocolate was ~1.1:1 in light mode) */
 .typewriter-cursor {
   display: inline-block;
   width: 2px;
   height: 1em;
-  background-color: var(--cream-white);
+  background-color: var(--text-on-dark);
   margin-left: 2px;
   animation: blink 1s infinite;
   vertical-align: text-bottom;

@@ -99,6 +99,7 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onPrev, onNext
             className="lightbox-image"
             src={imageSrc}
             alt={imageAlt}
+            loading="lazy"
             decoding="async"
           />
         </picture>

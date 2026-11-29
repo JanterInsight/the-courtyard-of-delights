@@ -101,10 +101,17 @@
     right: 10px;
   }
 
+  /* Touch targets ≥ 48x48px for accessibility (WCAG 2.5.5) */
   .lightbox-nav {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     font-size: 1.2rem;
+  }
+
+  .lightbox-close {
+    top: -48px;
+    width: 48px;
+    height: 48px;
   }
 
   /* Schedule */
@@ -198,16 +205,16 @@
   }
 
   .lightbox-close {
-    top: -45px;
+    top: -52px;
     right: 0;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     font-size: 1.2rem;
   }
 
   .lightbox-nav {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     font-size: 1rem;
   }
 

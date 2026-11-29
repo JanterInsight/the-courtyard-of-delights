@@ -40,6 +40,19 @@ body {
   top: 0;
 }
 
+/* Visually hidden but available to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Consistent keyboard focus indicator */
 :focus-visible {
   outline: 3px solid var(--honey-gold);
@@ -294,7 +307,6 @@ img {
     opacity 0.7s ease,
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.7s ease;
-  will-change: opacity, transform;
 }
 
 .reveal-up {
@@ -318,4 +330,96 @@ img {
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* ============================================
+   MOTION SENSITIVITY — prefers-reduced-motion
+   Intentional alternative: content renders at its
+   end state immediately, feedback stays, motion goes.
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Scroll reveal: show content immediately, never hidden */
+  .reveal,
+  .reveal.reveal-up,
+  .reveal.reveal-left,
+  .reveal.reveal-right,
+  .reveal.reveal-zoom {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  /* Entrance animations: no fade/slide, natural end state */
+  .hero-title,
+  .hero-subtitle,
+  .hero-description,
+  .hero-buttons {
+    animation: none;
+  }
+
+  /* Typewriter cursor: steady bar instead of blinking */
+  .typewriter-cursor {
+    animation: none;
+    opacity: 1;
+  }
+
+  /* Lightbox image zoom: static */
+  .lightbox-image {
+    animation: none;
+  }
+
+  /* Skeleton loader: static placeholder, no sliding gradient */
+  .skeleton {
+    animation: none;
+  }
+
+  /* Hover feedback kept, decorative movement removed */
+  .btn:hover,
+  .btn.btn-primary:hover,
+  .btn.btn-secondary:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .back-to-top:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .nav .theme-toggle:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .gallery .gallery-item:hover,
+  .gallery .gallery-item:hover img {
+    transform: none;
+    transition: none;
+  }
+
+  .lightbox .lightbox-close:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .lightbox .lightbox-nav:hover {
+    transform: translateY(-50%);
+    transition: none;
+  }
+
+  /* Hamburger: end state applies instantly (X still shows) */
+  .nav .hamburger span,
+  .nav-menu {
+    transition: none;
+  }
+
+  /* Nav underline: no width animation on hover/focus */
+  .nav-link::after {
+    transition: none;
+  }
 }

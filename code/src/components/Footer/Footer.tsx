@@ -12,6 +12,7 @@ export function Footer() {
             href="https://janterinsight.github.io/professional-portfolio/"
             target="_blank"
             rel="noopener noreferrer"
+            hrefLang="en"
             className="footer-link"
           >
             Janlier Rojas Santana

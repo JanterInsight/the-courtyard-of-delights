@@ -43,8 +43,8 @@ export function ProductCard({ product }: ProductCardProps) {
           src={encodeURI(product.image)}
           alt={product.alt}
           className="product-image"
-          loading="eager"
-          fetchPriority="high"
+          loading="lazy"
+          fetchPriority="low"
           width="400"
           height="250"
           onLoad={() => setImageLoaded(true)}

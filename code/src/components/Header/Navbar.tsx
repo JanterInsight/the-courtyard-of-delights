@@ -90,6 +90,10 @@ export function Navbar() {
         <span></span>
       </button>
 
+      <span className="sr-only" role="status" aria-live="polite">
+        {isMenuOpen ? 'Menú de navegación abierto' : 'Menú de navegación cerrado'}
+      </span>
+
       <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
         {navLinks.map((link) => (
           <li key={link.href}>

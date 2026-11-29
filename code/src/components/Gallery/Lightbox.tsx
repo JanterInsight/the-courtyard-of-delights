@@ -1,6 +1,4 @@
-
-/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/no-noninteractive-element-interactions */
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useRef, type MouseEvent } from 'react';
 import type { GalleryImage } from '@data/gallery';
 
 interface LightboxProps {
@@ -13,6 +11,8 @@ interface LightboxProps {
 }
 
 export function Lightbox({ images, currentIndex, isOpen, onClose, onPrev, onNext }: LightboxProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (!isOpen) return;
@@ -48,6 +48,18 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onPrev, onNext
     };
   }, [isOpen, handleKeyDown]);
 
+  // Move focus into the lightbox on open, and restore it on close.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      previouslyFocused?.focus();
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const currentImage = images[currentIndex];
@@ -57,32 +69,42 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onPrev, onNext
   const imageSrc = currentImage.src;
   const imageAlt = currentImage.alt;
 
+  const handleBackdropClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   return (
+    /* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- backdrop click is a pointer-only enhancement; keyboard users close with Escape or the close button */
     <div
       className="lightbox active"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Visor de imagenes"
-      onClick={onClose}
-      tabIndex={-1}
+      onClick={handleBackdropClick}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           onClose();
         }
       }}
     >
-      <div className="lightbox-content" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+      <div
+        className="lightbox-content"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Visor de imagenes"
+      >
         <button
+          ref={closeButtonRef}
           className="lightbox-close"
+          type="button"
           onClick={onClose}
           aria-label="Cerrar visor de imagenes"
         >
           <span aria-hidden="true">&times;</span>
-          <span style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}>Cerrar</span>
         </button>
 
         <button
           className="lightbox-nav lightbox-prev"
+          type="button"
           onClick={onPrev}
           aria-label="Imagen anterior"
         >
@@ -106,6 +128,7 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onPrev, onNext
 
         <button
           className="lightbox-nav lightbox-next"
+          type="button"
           onClick={onNext}
           aria-label="Imagen siguiente"
         >
@@ -119,4 +142,3 @@ export function Lightbox({ images, currentIndex, isOpen, onClose, onPrev, onNext
     </div>
   );
 }
-

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - WhatsApp contact link now includes a pre-filled message (`wa.me` with encoded text)
 - Stat counter now respects `prefers-reduced-motion`: shows the final value instantly, consistent with all other animations
 - Footer now reads "© 2026 El Patio De Las Delicias. Todos los derechos reservados. Hecho por [portfolio link]" with the portfolio link preserved
+- Navbar green hover underline no longer appears on the "Contacto" button (the other nav links keep it)
 
 ### Removed
 - "Helados + Confituras" product card from the products section

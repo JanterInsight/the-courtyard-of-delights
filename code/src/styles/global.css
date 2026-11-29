@@ -270,7 +270,9 @@ img {
   }
 }
 
-/* Skeleton loading */
+/* Skeleton loading: static placeholder (no infinite animation).
+   A single shallow "pulse" plays once on mount for users without
+   reduced-motion preferences; the gradient never loops. */
 .skeleton {
   position: absolute;
   top: 0;
@@ -279,19 +281,27 @@ img {
   height: 100%;
   background: linear-gradient(90deg, var(--light-gray) 25%, var(--cream-white) 50%, var(--light-gray) 75%);
   background-size: 200% 100%;
-  animation: skeleton-loading 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: skeleton-pulse 1.2s ease-out forwards;
+  }
 }
 
 .skeleton-image {
   z-index: 1;
 }
 
-@keyframes skeleton-loading {
+@keyframes skeleton-pulse {
   0% {
-    background-position: 200% 0;
+    opacity: 0.6;
+  }
+  60% {
+    opacity: 1;
   }
   100% {
-    background-position: -200% 0;
+    opacity: 1;
   }
 }
 
